@@ -1,11 +1,13 @@
-use crate::inventory::Product;
-
 mod inventory;
+mod js_emulate;
 mod simple_encryption;
+use crate::inventory::Product;
 
 fn main() {
     handle_encryption();
     handle_products();
+
+    handle_js();
 }
 
 fn handle_products() {
@@ -48,3 +50,39 @@ fn count_words(input: &str) -> HashMap<String, i32> {
 
     map
 } */
+
+fn handle_js() {
+    let mut some_js_bool = js_emulate::JSVar::var(true);
+
+    println!("That some bool with true: {}", some_js_bool.get_value());
+
+    let mut some_js_string = js_emulate::JSVar::var(String::from("Im some string, heh"));
+    println!(
+        "That some text with new_strign method: {}",
+        some_js_string.get_value()
+    );
+
+    println!(
+        "That some bool changed from true to false: {}",
+        some_js_bool.set(false).get_value()
+    );
+
+    println!(
+        "That some text with new_strign with changed text to something new : {}",
+        some_js_string
+            .set(String::from("something new"))
+            .get_value()
+    );
+
+    println!(
+        "hat some text changed to undefined : {}",
+        some_js_string.clear().get_value()
+    );
+
+    let some_const_number = js_emulate::JSVar::constant(50.0);
+    println!(
+        "that some number as CONST : {}",
+        some_const_number.get_value()
+    );
+    // some_const_number.set() or some_const_number.clear()  so doesnt exist on CONST
+}
